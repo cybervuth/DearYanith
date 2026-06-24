@@ -1,0 +1,155 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    min-height: 100vh;
+    background: linear-gradient(
+        135deg,
+        #ff6ec7 0%,
+        #ff9a8b 30%,
+        #ffd166 50%,
+        #87ceeb 75%,
+        #5b9dff 100%
+    );
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.card{
+    width: 100%;
+    max-width: 900px;
+    background: rgba(255, 255, 255, .18);
+    backdrop-filter: blur(12px);
+    border-radius: 30px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, .2);
+}
+
+.title{
+    font-size: 3rem;
+    font-weight: 700;
+    color: white;
+    text-shadow:
+        0 0 10px #ff4fd8,
+        0 0 20px #ff4fd8,
+        0 0 40px #4da6ff;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        transform: scale(1);
+    }
+    to{
+        transform: scale(1.03);
+    }
+}
+
+/* --- កូដរៀបចំរាងបេះដូងជ្រុងតាមប្លង់ (Pixel Heart Layout) --- */
+.gallery{
+    position: relative;
+    width: 320px;
+    height: 340px; /* បង្កើនកម្ពស់បន្តិចដើម្បីឱ្យមានគម្លាតស្អាត */
+    margin: 40px auto;
+}
+
+.photo{
+    position: absolute;
+    width: 85px;
+    height: 85px;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 3px solid white;
+    box-shadow: 0 0 15px rgba(255, 255, 255, .5);
+    transition: .4s;
+}
+
+.photo:hover{
+    transform: scale(1.1);
+    z-index: 10;
+}
+
+.photo img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ជួរទី ១: [1] និង [2] */
+.p1{
+    top: 0;
+    left: 70px;
+}
+.p2{
+    top: 0;
+    right: 70px;
+}
+
+/* ជួរទី ២: [3] និង [4] */
+.p3{
+    top: 85px;
+    left: 0;
+}
+.p4{
+    top: 85px;
+    right: 0;
+}
+
+/* ជួរទី ៣: [5] ចំកណ្តាល */
+.p5{
+    top: 120px;
+    left: 117.5px; /* (320px - 85px) / 2 */
+}
+
+/* ជួរទី ៤: [6] និង [7] */
+.p6{
+    top: 210px;
+    left: 70px;
+}
+.p7{
+    top: 210px;
+    right: 70px;
+}
+
+/* Message */
+.message{
+    margin-top: 20px;
+    padding: 25px;
+    background: rgba(255, 255, 255, .12);
+    border-radius: 20px;
+    color: white;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+.message h2{
+    margin-bottom: 15px;
+}
+
+.footer{
+    margin-top: 25px;
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Mobile */
+@media(max-width: 500px){
+    .title{
+        font-size: 2rem;
+    }
+    .gallery{
+        transform: scale(0.85);
+        margin: 20px auto;
+    }
+    .message{
+        font-size: 14px;
+    }
+}
